@@ -5,6 +5,7 @@ const Navbar = () => {
     const links = <>
     <li><Link href="/">Home</Link></li>
     <li><Link href="/dashboard">Dashboard</Link></li>
+    <li><Link href="/recipes">Recipes</Link></li>
     </>
   return (
     <div className="navbar bg-base-100 shadow-sm">
