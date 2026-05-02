@@ -1,12 +1,33 @@
+"use client"
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React from "react";
 
 const Navbar = () => {
-    const links = <>
-    <li><Link href="/">Home</Link></li>
-    <li><Link href="/dashboard">Dashboard</Link></li>
-    <li><Link href="/recipes">Recipes</Link></li>
+  const pathname = usePathname();
+  const linkClass = (path) =>
+    pathname === path
+      ? "text-cyan-400 font-semibold"
+      : "";
+
+  const links = (
+    <>
+      <li>
+        <Link href="/" className={linkClass("/")}>
+          Home
+        </Link>
+      </li>
+      <li>
+        <Link href="/about" className={linkClass("/about")}>About</Link>
+      </li>
+      <li>
+        <Link href="/dashboard" className={linkClass("/dashboard")}>Dashboard</Link>
+      </li>
+      <li>
+        <Link href="/recipes" className={linkClass("/recipes")}>Recipes</Link>
+      </li>
     </>
+  );
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -38,9 +59,7 @@ const Navbar = () => {
         <a className="btn btn-ghost text-xl">My Next App 2</a>
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">
-          {links}
-        </ul>
+        <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end">
         <a className="btn">Sign Up</a>
